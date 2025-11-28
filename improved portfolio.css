@@ -1,0 +1,335 @@
+:root {
+    --primary-color: rgb(68, 102, 227);
+    --secondary-color: #003c99;
+    --background-light: rgb(240, 240, 240);
+    --background-white: #ffffff;
+    --text-color: #333;
+    --text-color-light: #fff;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s, text-decoration 0.3s;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+@keyframes pulse-attention {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(68, 102, 227, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(68, 102, 227, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(68, 102, 227, 0); }
+}
+
+header {
+    background-color: var(--primary-color);
+    padding: var(--space-md) var(--space-lg);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+#nav-list {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xl);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#nav-list li a {
+    color: var(--text-color-light);
+    font-weight: bold;
+    font-size: 1.125rem;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 0.5rem;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+#nav-list li a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+section {
+    padding: 3rem 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+    background-color: var(--background-white);
+}
+
+#hero {
+    text-align: center;
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    padding: 5rem 1rem;
+}
+
+#hero h1 {
+    margin: 0;
+    font-size: 3rem;
+    color: var(--text-color-light);
+}
+
+#hero p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+
+#about {
+    text-align: center;
+    max-width: 50rem;
+    margin: 0 auto 2rem auto;
+    border-radius: 0.75rem;
+}
+
+#about img {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    border: 0.3rem solid var(--primary-color);
+    margin: var(--space-lg) 0;
+    object-fit: cover;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.2);
+}
+
+#about p {
+    font-size: 1.125rem;
+}
+
+#skills h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0;
+    max-width: 70rem;
+    margin: 0 auto;
+}
+
+.skill-card {
+    background-color: var(--background-white);
+    border: 1px solid var(--primary-color);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-0.5rem) scale(1.02);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.skill-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.skill-card p {
+    font-size: 0.95rem;
+}
+
+#projects {
+    text-align: center;
+}
+
+#projects h2 {
+    margin-bottom: 2rem;
+}
+
+#project-list {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.project-box {
+    background-color: var(--background-white);
+    border: 2px solid var(--primary-color);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    text-align: left;
+    height: 100%;
+    box-sizing: border-box;
+    transition: transform 0.3s ease-out, box-shadow 0.3s;
+    flex: 1 1 18rem;
+    max-width: 25rem;
+}
+
+.project-box:hover {
+    transform: translateY(-0.6rem);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+.project-box h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.contact-container {
+    text-align: center;
+}
+
+.contact-form {
+    margin-top: 2rem;
+    max-width: 35rem;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: var(--background-white);
+    border: 2px solid var(--primary-color);
+    border-radius: 0.75rem;
+    padding: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: var(--space-sm);
+    border: 1px solid #ccc;
+    border-radius: 0.3rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(68, 102, 227, 0.2);
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 8rem;
+}
+
+.btn-row {
+    margin-top: 1.5rem;
+}
+
+.contact-form button {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-form button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.contact-form button:active {
+    animation: pulse-attention 1s ease-in-out;
+}
+
+
+#bottom {
+    text-align: center;
+    color: var(--text-color-light);
+    background-color: var(--primary-color);
+    padding: var(--space-lg) var(--space-md);
+    margin-top: 0;
+    font-size: 0.9rem;
+}
+
+#bottom p {
+    margin: 0;
+}
+
+@media (min-width: 40rem) {
+    section {
+        padding: 4rem 2rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    #project-list li {
+        flex: 1 1 15rem;
+    }
+    
+    .form-group {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .form-group label {
+        width: 30%;
+        margin-bottom: 0;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        width: 70%;
+    }
+}
+
+@media (min-width: 64rem) {
+    #hero h1 {
+        font-size: 4rem;
+    }
+    
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    #project-list li {
+        flex: 1 1 20rem; 
+    }
+}
